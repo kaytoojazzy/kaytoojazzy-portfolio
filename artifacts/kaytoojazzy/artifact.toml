@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "KayTooJazzy — Precy Kays"
+version = "1.0.0"
+id = "artifacts/kaytoojazzy"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 25168
+
+[services.development]
+run = "pnpm --filter @workspace/kaytoojazzy run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/kaytoojazzy", "run", "build" ]
+publicDir = "artifacts/kaytoojazzy/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "25168"
+BASE_PATH = "/"
